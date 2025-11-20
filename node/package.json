@@ -1,0 +1,54 @@
+{
+  "name": "fastify-typescript-auth-starter",
+  "version": "1.0.0",
+  "description": "basic rest api with auth starter",
+  "main": "src/app.ts",
+  "type": "module",
+  "scripts": {
+    "start": "npm run build:ts && node dist/app.js",
+    "build:ts": "tsc",
+    "watch:ts": "tsc -w",
+    "dev:start": "nodemon --watch dist --ext js --exec node dist/app.js",
+    "dev": "npm run build:ts && concurrently -k -p \"[{name}]\" -n \"TypeScript,App\" -c \"yellow.bold,cyan.bold\" \"npm:watch:ts\" \"npm:dev:start\"",
+    "debug:test": "NODE_OPTIONS='--inspect-brk' NODE_ENV=test tsx --test --no-warnings test/scheduler.test.ts",
+    "format": "prettier --write .",
+    "migrate": "tsx scripts/migrate.ts",
+    "migrate:rollbackto": "tsx scripts/rollbackTo.ts",
+    "test": "NODE_ENV=test tsx --test test/*.test.ts",
+    "test:watch": "NODE_ENV=test tsx --test --watch test/*.test.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/type-provider-typebox": "^5.2.0",
+    "@sinclair/typebox": "^0.34.38",
+    "argon2": "^0.43.0",
+    "better-sqlite3": "^12.1.1",
+    "dotenv": "^16.5.0",
+    "fastify": "^5.4.0",
+    "fastify-plugin": "^5.0.1",
+    "kysely": "^0.28.2",
+    "node-cron": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/argon2": "^0.15.4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/dotenv": "^8.2.3",
+    "@types/node": "^24.0.4",
+    "concurrently": "^9.2.0",
+    "fastify-tsconfig": "^3.0.0",
+    "kysely-codegen": "^0.18.5",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.6.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "kysely-codegen": {
+      "better-sqlite3": "^12.1.1"
+    }
+  },
+  "keywords": []
+}
